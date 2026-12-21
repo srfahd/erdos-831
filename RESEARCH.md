@@ -82,3 +82,64 @@ sets. A separate line of work attempts to use comparisons at seven
 meetings of algebraic curves to improve the previous incidence bound.
 The first task is to verify the third derivative comparison under
 incompatible local scales. No such improvement is used in this paper.
+
+## 21 December 2026 · Lower bound after the first submission
+
+The upper result was submitted as [6zu3bg](SUBMISSION.md).
+The [comparison proof](comparison.md) and
+[incidence application](incidence.md) now give a proposed lower
+exponent $242/229$ using the [earlier machinery](https://github.com/srfahd/erdos-827/tree/24fa5f07db7bd5513108485e98fcbe7063153bac).
+The applications of the [Agarwal et al. partition](https://arxiv.org/pdf/1812.10269#page=6)
+use the one-dimensional case of Proposition 2.5 in dimensions 3–5.
+The open-piece convention follows the
+[earlier literature on cutting curves](https://arxiv.org/abs/1604.07877).
+Additional GitHub commit searches for “third jets” with “incidences”
+and “circumradii” with “242/229” found no matching alternative proof.
+
+### Failed approaches and repairs
+
+* Starting with four meetings leaves no allowance for shortening the
+  interval after a residual comparison. The first replacement used
+  seven. The two stages cannot both discard meetings, so six suffice.
+  If one varying profile forced a discard at the first stage, its
+  graph has additive scale on the retained interval and the next
+  stage cannot discard again.
+* An early draft asserted that relatively constant coefficients have
+  representatives in either individual field. This need not hold on
+  additive scales. Section 6 uses only the individual fields of graphs
+  with multiplicative scales. The gap argument in §1 also rules out a
+  new close field center on shortening the interval.
+* The path argument now explicitly uses the real closure of $A(x)$.
+  The analytic compactness argument bounds the total degree of a
+  polynomial relation. A bound on the degree of the field extension
+  alone would allow arbitrary powers of the argument.
+* The two partitions count pairs and triples separately. Intersecting
+  their terminal labels without a multiplicity estimate would lose
+  the required saving. The proof uses the actual sum $B_0$ when
+  counting neighbors, keeping small power losses separate.
+
+Three independent adversarial reviews of the final six-point proof
+included separate scrutiny of distinct scales, the common-scale
+analytic limits and the joint application. An additional reviewer
+checked the incidence argument assuming the comparison theorem.
+The qualifications above are incorporated. These were AI reviews,
+with no open objection recorded. The result requires external review,
+including the earlier geometric inputs.
+
+[Sign and perturbation tests](experiments/comparison.py) cover 1,458
+perturbations, 30,030 alternation cases and 22,201 differential
+inequalities. [Rational arithmetic](experiments/incidence.py) checks
+the piecewise affine balances, the smaller components and 5,151 motion
+parameters. None verifies the compactness or partition arguments.
+
+### Current obstacle and next step
+
+The new lower exponent is about $1.05677$. Even at unit cost per
+comparison the present group count involves the factor $D^3$ for a
+planar partition of degree $D$. Paying separately for the roughly
+$n^4/D^4$ comparisons at a budget of $n^3$ would still require
+$D\gtrsim n^{1/4}$, yielding at most $5/4$ for the lower exponent by
+this balance. This is a limitation of that accounting, not an upper
+bound on the truth. A next step is to bound the number of anchor
+quadruples admitting even one pivot, using the common list of radii
+before counting incidences with the comparison curves.

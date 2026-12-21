@@ -32,9 +32,29 @@ of radii in a generic linear projection of his full lifted lattice
 ball at the parameters given there. This comparison still holds after
 deleting any $o(m)$ of its $m$ points. It gives no general lower bound.
 
-This project reuses [the earlier triangle multiplicity estimate](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/thresholds.md)
-from the work on Erdős 827. Its proposed lower bound for this problem
-is $h(n)\ge n^{79/75-o(1)}$. That argument awaits external review.
+## A lower bound using six shared points
+
+[Comparison, PDF](output/pdf/comparison.pdf) · [Application, PDF](output/pdf/incidence.pdf) ·
+[Comparison, text](comparison.md) · [Application, text](incidence.md)
+
+For every configuration in the question let $m_R$ count unordered
+triangles of radius $R$. The proposed estimates are
+
+$$
+ \sum_R m_R^2\le n^{1132/229+o(1)},\qquad h(n)\ge n^{242/229-o(1)} .
+$$
+
+This changes our [earlier lower exponent](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/thresholds.md)
+from $79/75$ to $242/229$. The construction above is independent of
+the lower bound. The lower bound builds on our previous research on
+problem 827, which itself awaits external review.
+
+The [comparison paper](comparison.md) treats the third derivatives
+of two algebraic graphs meeting at six points. The
+[application](incidence.md) uses this to cut curves into pieces and
+count incidences using two separate partitions. Section 5 applies
+the resulting bound to circumradii. Fixed links in the papers identify
+the earlier results needed at each step.
 
 Fahd Afwallah · Research developed with OpenAI Codex and its agents.
 
@@ -45,11 +65,15 @@ The experiments require only standard Python 3. Run from the repository root.
 ```sh
 python3 -B experiments/exact.py
 python3 -B experiments/volume.py
+python3 -B experiments/comparison.py
+python3 -B experiments/incidence.py
 ```
 
 The first checks finite instances exactly. The second uses a seeded
 Monte Carlo sample and floating point to check the scale of the
-formulas. Neither is used as a premise of the proof.
+formulas. The last two test signs, perturbations and exponent
+arithmetic in the lower-bound argument. None of the numerical
+results is used as a premise of a proof.
 
 With Pandoc 3.15 on the executable path, rebuild the PDF with
 
