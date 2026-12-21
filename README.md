@@ -9,8 +9,47 @@ sets is $h(n)$.
 the growth of $h(n)$. **The order remains open.** See the
 [research log](RESEARCH.md) for sources, checks and current work.
 
+## A shell bound for distinct circumradii
+
+[Six-page note](output/pdf/radii.pdf) · [Proof as text](radii.md) ·
+[Exact checks](experiments/exact.py) · [Volume experiment](experiments/volume.py)
+
+Set $L=\log n$, $M=3\sqrt3/2$ and $b=\log M$. Our partial upper bound is
+
+$$
+ h(n)\le \left(\frac{M\sqrt\pi\,b^{3/4}}{18}+o(1)\right)
+ \frac{n^2\exp(4\sqrt{bL})}{L^{3/4}} .
+$$
+
+[SamKorsky](https://www.erdosproblems.com/forum/thread/831#post-7017)
+already gave the coefficient $4\sqrt b$ of $\sqrt L$ in the exponent.
+The new argument controls the smaller terms. Sections 5 and 6 show a
+factor of order $\log n$ between this upper estimate and the number
+of radii in a generic linear projection of his full lifted lattice
+ball at the parameters given there. This comparison still holds after
+deleting any $o(m)$ of its $m$ points. It gives no general lower bound.
+
 This project reuses [the earlier triangle multiplicity estimate](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/thresholds.md)
 from the work on Erdős 827. Its proposed lower bound for this problem
 is $h(n)\ge n^{79/75-o(1)}$. That argument awaits external review.
 
 Fahd Afwallah · Research developed with OpenAI Codex and its agents.
+
+## Reproduction
+
+The experiments require only standard Python 3. Run from the repository root.
+
+```sh
+python3 -B experiments/exact.py
+python3 -B experiments/volume.py
+```
+
+The first checks finite instances exactly. The second uses a seeded
+Monte Carlo sample and floating point to check the scale of the
+formulas. Neither is used as a premise of the proof.
+
+With Pandoc 3.15 on the executable path, rebuild the PDF with
+
+```sh
+uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
+```
