@@ -48,7 +48,9 @@ def page_furniture(width, height, index, pages, title):
 
 def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
-    for number in (2, 4):
+    if filename == "incidence.pdf":
+        sections[0] = "#set text(size: 11pt)\n" + sections[0]
+    for number in {"radii.pdf": (2, 4), "incidence.pdf": (5,)}.get(filename, ()):
         heading = f"== {number}. "
         sections[0] = sections[0].replace(heading, "#pagebreak(weak: true)\n" + heading)
     body = STYLE + "\n#pagebreak(weak: true)\n".join(sections)
@@ -66,3 +68,5 @@ def build(sources, title, filename):
 
 if __name__ == "__main__":
     build(("radii.md",), "A shell bound for distinct circumradii", "radii.pdf")
+    build(("incidence.md",), "Distinct circumradii from six shared points", "incidence.pdf")
+    build(("comparison.md",), "Separating third jets at six common points", "comparison.pdf")
