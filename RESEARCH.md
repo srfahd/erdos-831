@@ -32,11 +32,53 @@ under both restrictions in the README.
   bound in the README. This uses the earlier incidence results, currently
   awaiting review, and is logically separate from the construction here.
 
-## Work in progress
+## 21 December 2026 · Construction and attempts
 
 The ordinary integer sphere recovers the leading upper exponent.
 To control the next term, use a thicker shell with a random lattice as in
 [the 827 project](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/projection.md).
-Remove potential middle points using an angular band estimate. The next
-step is to compute the volume of the feasible pairs of differences and
-audit the optimization, including the cost of those deletions.
+The shortest vector alone is unnecessarily restrictive. Instead we
+remove possible middle points locally in narrow angular bands and audit the optimization, including the cost of those deletions.
+
+The [proof](radii.md) gives the upper estimate in the README. An
+ellipsoid first bounds the possible differences. It overcounts by a
+factor tending to $3/2$. Computing the minimal enclosing radius on
+the Frobenius sphere recovers the factor $2/3$. An initial plan to
+count all height differences independently for the paraboloid lost
+a factor of order $d^2$. The available squared-norm deficit fixes
+the upper estimate. A congruence count using four coordinates gives
+the matching lower estimate for that construction. A common random
+rounding shift proves stability after arbitrary deletions of a
+vanishing fraction of the points.
+
+Four independent adversarial reviews of the upper-bound work covered
+§§1–4, two reviews of §§1–5, and a final review of §§1–6. We clarified
+the three centered columns in §2, the meaning of generic projection,
+the domain of the comparison and the explicit choice $c=1/32$.
+The reviews found no outstanding mathematical objection to (1), (4)
+or §6. They were internal AI reviews. Priority and correctness remain
+subject to external assessment.
+
+### Reproducible checks
+
+* [Exact arithmetic](experiments/exact.py) checked all 24,804 triples
+  and 316,251 quadruples on a projection of 54 shell survivors.
+  Its 22,552 signed translation classes were in bijection with the
+  squared radii. The lifted 33-point ball gave 3,670 and its trimmed
+  31-point subset gave 2,969. The examples test the proof mechanics.
+  None is claimed to minimize the radius count.
+* [Volume experiment](experiments/volume.py) at dimension 1,024 gave
+  0.666571 with an estimated standard error of 0.001181 over 40,000
+  samples. The limiting value $2/3$ follows from the proof. The
+  computed volume guarantee at dimension 32 is below one after
+  normalization by $n$. The slack calculation applies asymptotically.
+
+## Remaining obstacle and next step
+
+The lower exponent $79/75$ and upper exponent $2$ still differ.
+Translation classes can merge in exceptional projections. Our
+construction gives no control over such mergers for arbitrary planar
+sets. A separate line of work attempts to use comparisons at seven
+meetings of algebraic curves to improve the previous incidence bound.
+The first task is to verify the third derivative comparison under
+incompatible local scales. No such improvement is used in this paper.
