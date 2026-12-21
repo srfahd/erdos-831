@@ -1,5 +1,56 @@
 # Erdős 831 · Submission record
 
+## A lower bound from six shared points · phr8fb
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**phr8fb** on 21 December 2026 in the review queue. The confirmation
+email gave the same reference. The indicated path if published is
+`/submission/phr8fb`. We requested consolidated review with 6zu3bg.
+The submission was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All fifteen files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-831/tree/1092aba7b0c9fafb96713b3b02df88429e8da0be).
+All three PDFs rebuilt byte-for-byte, and all four Python scripts ran successfully.
+
+### Submitted text
+
+**Erdős 831. A lower bound from six shared points**
+
+Please group this partial result with 6zu3bg for one review and publication decision. The present supplement is about the other direction of the problem. The shell upper bound in 6zu3bg stands independently of this supplement. The sharp order of h(n) remains open.
+
+For any n points in the real Euclidean plane, no three collinear and no four concyclic, let $m_R$ count unordered triples with circumradius $R$. Our proposed estimates are
+$$
+ \sum_R m_R^2\le n^{1132/229+o(1)},\qquad h(n)\ge n^{242/229-o(1)}.
+$$
+This takes the lower exponent from $79/75$ in our previous work on problem 827 (8nyeek, §4 of thresholds.md) to $242/229=1.056768\ldots$. The result holds under the original hypotheses without assuming a generic projection.
+
+Theorem 1 of comparison.pdf proposes a uniform third-derivative comparison for algebraic graphs sharing six points, with the wall polynomial in five coordinates. The main steps are a path argument in three dependent coordinates, ordering Laurent powers at different scales and controlling the losses of meetings when comparing successive derivatives. In particular §§6–8 explain why at least four meetings remain for the last comparison.
+
+The application in incidence.pdf uses this theorem to cut bounded-degree curves to at most five shared points per pair of pieces at cost $O_\epsilon(N^{5/4+\epsilon})$. Two separate partitions by lower derivatives and a count with eleven marked points per block then give
+$$
+ I(r,w)\le r^{2/5}w^{19/20}(2+r+w)^{o(1)}
+$$
+for $r^{4/3}\le w\le r^8$ in the bounded-degree coefficient families of dimension at most eight specified in Theorem 2. Section 5 applies this bound to comparison sextics. For a list of L radii the ordered triangle count is at most $n^{2+108/229+o(1)}\sqrt L$, giving the energy estimate by ranking and the radius bound by Cauchy–Schwarz.
+
+The application uses earlier research from the 827 project. The references in the notes pin those dependencies, especially the previous three-point comparison, coefficient partitions, factor classification and nested motion argument. Those inputs themselves await external review. The two new standard-library Python scripts check sign examples and exponent arithmetic. They do not prove the comparison theorem. The public revision reproduces all three PDFs byte-for-byte and all four experiments ran successfully. The new notes passed internal adversarial AI reviews. We make no claim of independent human validation, formal verification, priority or full resolution.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed, wrote and adversarially reviewed the arguments, searched the literature and GitHub, ran the exact and numerical checks and prepared this submission at Fahd Afwallah's request. No independent human verification is claimed.
+
+### Links submitted
+
+* [incidence.pdf](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/output/pdf/incidence.pdf)
+* [comparison.pdf](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/output/pdf/comparison.pdf)
+* [incidence.py](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/experiments/incidence.py)
+* [comparison.py](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/experiments/comparison.py)
+* [RESEARCH.md](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/RESEARCH.md)
+* [thresholds.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/thresholds.md)
+* [neighbors.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/neighbors.md)
+* [cutting.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/cutting.md)
+* [triples.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/triples.md)
+* [nested.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/nested.md)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/incidences.md)
+
 ## A shell bound for distinct circumradii · 6zu3bg
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

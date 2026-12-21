@@ -132,6 +132,11 @@ inequalities. [Rational arithmetic](experiments/incidence.py) checks
 the piecewise affine balances, the smaller components and 5,151 motion
 parameters. None verifies the compactness or partition arguments.
 
+The [lower-bound supplement phr8fb](SUBMISSION.md) was acknowledged
+by the form and email. We asked for one review with 6zu3bg. Both
+results remain in the queue. No new GPU was needed for these proofs
+or experiments.
+
 ### Current obstacle and next step
 
 The new lower exponent is about $1.05677$. Even at unit cost per
