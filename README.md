@@ -9,6 +9,9 @@ sets is $h(n)$.
 the growth of $h(n)$. **The order remains open.** See the
 [research log](RESEARCH.md) for sources, checks and current work.
 
+**[Partial submission 6zu3bg](SUBMISSION.md)** was acknowledged by the
+form and by email on 21 December 2026. It is awaiting external review.
+
 ## A shell bound for distinct circumradii
 
 [Six-page note](output/pdf/radii.pdf) · [Proof as text](radii.md) ·
